@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Changing Landscape of American Bookselling | 1992–2023</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/leaflet/leaflet.min.js"></script>
+<script src="states.js"></script>
+<script src="bookstores.js"></script>
+</head>
+<body>
+<div class="page-wrapper">
+  <div class="book-cover">
+    <div class="book-pages">
+      <header class="map-header">
+        <div class="eyebrow">✦ &nbsp; HIST336 • THE HISTORY OF CAPITALISM &nbsp; ✦</div>
+        <h1>The Changing Landscape<br class="title-break"> of American Bookselling</h1>
+        <p>Bookstore establishments across the United States, 1992–2023</p>
+      </header>
+
+      <main class="map-frame">
+        <div class="map-topline">
+          <div class="map-kicker">The geography of bookselling</div>
+          <div class="map-view-control"><label for="state-select">Explore a state</label><select id="state-select"><option value="">Select a state…</option></select></div>
+        </div>
+        <div class="map-area">
+          <div id="map" aria-label="Proportional symbol map of bookstores in the contiguous United States"></div>
+          <div class="insets">
+            <div class="inset"><span>Alaska</span><div id="alaska" aria-label="Alaska inset map"></div></div>
+            <div class="inset"><span>Hawaii</span><div id="hawaii" aria-label="Hawaii inset map"></div></div>
+          </div>
+          <button type="button" id="reset-map" class="reset-map" title="Reset map extent">Reset view</button>
+        </div>
+        <div class="map-controls">
+          <div class="time-control" aria-label="Time controls">
+            <div class="year-readout"><span class="small-label">SELECTED YEAR</span><output class="temporal-legend" for="year-slider">1992</output></div>
+            <button type="button" class="play-button" aria-label="Play time series">▶ Play</button>
+            <div class="slider-wrap"><input id="year-slider" class="range-slider" type="range" min="0" max="3" step="1" value="0" aria-label="Census year" aria-valuetext="1992"><div id="year-ticks" class="year-ticks"></div></div>
+          </div>
+          <div class="state-total" aria-live="polite"><span class="small-label">BOOKSTORE ESTABLISHMENTS</span><strong id="total-count">13,121</strong><span class="total-caption">50 states + D.C.</span></div>
+          <div class="bookstore-legend" aria-label="Circle size legend"><span class="small-label">CIRCLE AREA = STORE COUNT</span><div id="legend-rows" class="legend-rows"></div></div>
+        </div>
+      </main>
+      <footer class="map-footer">
+        <div><b>Data:</b> U.S. Census Bureau, <a href="https://www.census.gov/programs-surveys/cbp/data/datasets.html" target="_blank" rel="noopener">County Business Patterns</a> (1992, 2002, 2016, 2023). <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html" target="_blank" rel="noopener">2023 state boundaries.</a> Circle locations represent states, not individual stores. Insets are not at the same geographic scale.</div>
+        <div class="byline">Ashley Grosh &nbsp;·&nbsp; HIST336</div>
+      </footer>
+      <p class="method-note">Counts are physical bookstore establishments with paid employees (SIC 5942 in 1992; NAICS 451211 for later years). This includes chains and independents; excludes online-only retailers classified elsewhere. Only the four available years are shown.</p>
+    </div>
+  </div>
+  <p class="ai-credit"><b>AI usage statement:</b> I used ChatGPT to assist with preparing the Census data and adapting my Lab 7 Leaflet code for this map.</p>
+</div>
+<script src="map.js"></script>
+</body>
+</html>
